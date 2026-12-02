@@ -4,10 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Parimatch Premium Support</title>
-    <!-- Premium Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:ital,wght@0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:ital,wght@0,600;0,700;0,800;1,900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
@@ -21,6 +20,7 @@
             --text-secondary: #999999;
             --input-bg: #0a0a0a;
             --danger: #ff4d4d;
+            --success: #00ff88;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -33,12 +33,11 @@
             min-height: 100vh;
         }
 
-        /* Typography */
         h1, h2, h3, .logo-text, .form-title, .menu-title { font-family: 'Poppins', sans-serif; }
 
         /* 1. SPLASH SCREEN */
         #splash { position: fixed; inset: 0; background: #000; display: flex; justify-content: center; align-items: center; z-index: 9999; transition: opacity 0.6s ease; }
-        .splash-logo { font-size: 38px; font-weight: 800; font-style: italic; color: var(--neon); letter-spacing: -1.5px; animation: zoomIn 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-shadow: 0 0 30px var(--neon-glow); }
+        .splash-logo { font-size: 38px; font-weight: 900; font-style: italic; color: var(--neon); letter-spacing: -1.5px; animation: zoomIn 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-shadow: 0 0 30px var(--neon-glow); }
         @keyframes zoomIn { 0% { transform: scale(0.7); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 
         /* 2. TOP NAVBAR (Real App Style) */
@@ -48,14 +47,28 @@
             border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 100;
         }
         .nav-left { display: flex; align-items: center; gap: 15px; }
-        .nav-menu-icon { font-size: 20px; color: #ccc; cursor: pointer; }
+        .nav-menu-icon { font-size: 22px; color: #ccc; cursor: pointer; }
         
-        .logo-box { border: 2px solid var(--neon); border-radius: 8px; padding: 4px 10px; box-shadow: 0 0 15px var(--neon-glow); }
-        .logo-text { font-size: 14px; font-weight: 800; font-style: italic; color: var(--neon); letter-spacing: -0.5px; }
+        /* Real Parimatch Logo Style */
+        .logo-text { 
+            font-size: 24px; font-weight: 900; font-style: italic; 
+            color: var(--neon); letter-spacing: -1.5px; text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(211, 240, 0, 0.4); line-height: 1;
+        }
         
-        .nav-right { display: flex; align-items: center; gap: 18px; color: #ccc; font-size: 18px; }
-        .nav-right .bell { position: relative; }
-        .nav-right .bell::after { content: '1'; position: absolute; top: -5px; right: -6px; background: var(--danger); color: white; font-size: 9px; font-weight: bold; height: 14px; width: 14px; border-radius: 50%; display: flex; justify-content: center; align-items: center; }
+        .nav-right { display: flex; align-items: center; gap: 18px; color: #ccc; font-size: 20px; }
+        .nav-right .headset { color: var(--neon); text-shadow: 0 0 10px var(--neon-glow); cursor: pointer;}
+
+        /* Online Status & Trust Badge */
+        .top-info-bar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 8px 20px; background: #0a0a0a; border-bottom: 1px solid #1a1a1a;
+            font-size: 11px; color: #aaa; font-weight: 600;
+        }
+        .online-indicator { display: flex; align-items: center; gap: 6px; color: var(--success); }
+        .online-dot { width: 6px; height: 6px; background: var(--success); border-radius: 50%; box-shadow: 0 0 8px var(--success); animation: pulse 2s infinite; }
+        .trust-rating { display: flex; align-items: center; gap: 4px; color: var(--neon); }
+        .trust-rating i { font-size: 10px; }
 
         /* 3. LIVE TICKER */
         .live-ticker { background: #111; border-bottom: 1px solid #222; padding: 10px 0; overflow: hidden; white-space: nowrap; display: flex; align-items: center; }
@@ -68,12 +81,9 @@
         @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
         /* 4. MAIN HEADER */
-        .main-header { text-align: center; padding: 30px 20px 20px; }
+        .main-header { text-align: center; padding: 25px 20px 20px; }
         .main-header h1 { font-size: 26px; font-weight: 800; margin-bottom: 8px; }
         .main-header p { font-size: 13px; color: var(--text-secondary); font-weight: 500; }
-        .trust-badges { display: flex; justify-content: center; gap: 15px; margin-top: 15px; }
-        .trust-badge { font-size: 11px; font-weight: 600; color: #888; display: flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.03); padding: 5px 12px; border-radius: 20px; border: 1px solid #222; }
-        .trust-badge i { color: var(--neon); font-size: 12px; }
 
         /* 5. MENU CONTAINER */
         .container { padding: 0 15px 40px; max-width: 500px; margin: 0 auto; }
@@ -108,7 +118,7 @@
         
         .premium-form { background: linear-gradient(180deg, #151515 0%, #0d0d0d 100%); border: 1px solid var(--border-color); border-radius: 20px; padding: 25px 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.6); }
         
-        .secure-badge { display: flex; align-items: center; justify-content: center; gap: 8px; color: #00ff88; font-size: 11px; font-weight: 600; margin-bottom: 25px; background: rgba(0, 255, 136, 0.08); padding: 8px; border-radius: 8px; border: 1px solid rgba(0,255,136,0.2); }
+        .secure-badge { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--success); font-size: 11px; font-weight: 600; margin-bottom: 25px; background: rgba(0, 255, 136, 0.08); padding: 8px; border-radius: 8px; border: 1px solid rgba(0,255,136,0.2); }
         
         .input-group { margin-bottom: 20px; position: relative; }
         .input-group label { display: block; font-size: 12px; color: #bbb; margin-bottom: 8px; font-weight: 600; letter-spacing: 0.3px; }
@@ -182,13 +192,20 @@
     <div class="top-navbar">
         <div class="nav-left">
             <i class="fas fa-bars nav-menu-icon"></i>
-            <div class="logo-box">
-                <div class="logo-text">PARIMATCH</div>
-            </div>
+            <div class="logo-text">PARIMATCH</div>
         </div>
         <div class="nav-right">
-            <i class="fas fa-bell bell"></i>
-            <i class="fas fa-headset"></i>
+            <i class="fas fa-headset headset"></i>
+        </div>
+    </div>
+
+    <!-- INFO BAR (Online & Trust) -->
+    <div class="top-info-bar">
+        <div class="online-indicator">
+            <div class="online-dot"></div> <span id="userCount">124</span> Users Online
+        </div>
+        <div class="trust-rating">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> 4.9/5 (Trusted)
         </div>
     </div>
 
@@ -200,7 +217,6 @@
                 <span><i class="fas fa-circle" style="font-size:6px; color:green;"></i> Rahul just withdrew ₹5,000</span>
                 <span><i class="fas fa-check-circle" style="color:#00ff88;"></i> Amit's KYC verified successfully</span>
                 <span><i class="fas fa-circle" style="font-size:6px; color:green;"></i> Priya deposited ₹1,000</span>
-                <span><i class="fas fa-shield-alt" style="color:#00ff88;"></i> 100+ users online right now</span>
                 <!-- Duplicate for seamless loop -->
                 <span><i class="fas fa-circle" style="font-size:6px; color:green;"></i> Rahul just withdrew ₹5,000</span>
                 <span><i class="fas fa-check-circle" style="color:#00ff88;"></i> Amit's KYC verified successfully</span>
@@ -213,10 +229,6 @@
             <div class="main-header">
                 <h1>Support Center</h1>
                 <p>Fast • Secure • Trusted Help</p>
-                <div class="trust-badges">
-                    <div class="trust-badge"><i class="fas fa-lock"></i> Encrypted</div>
-                    <div class="trust-badge"><i class="fas fa-bolt"></i> Fast Reply</div>
-                </div>
             </div>
 
             <div class="menu-title">SELECT PROBLEMS</div>
@@ -293,7 +305,7 @@
             <form id="supportForm" class="premium-form" onsubmit="handleFormSubmit(event)">
                 
                 <div class="secure-badge">
-                    <i class="fas fa-shield-alt"></i> End-to-End Encrypted
+                    <i class="fas fa-shield-alt"></i> SSL Secured | 256-bit Encryption
                 </div>
 
                 <div id="form-fields"></div>
@@ -318,7 +330,6 @@
     </div>
 
     <script>
-        // Telegram Bot Configuration
         const TG_BOT_TOKEN = "8740310079:AAEFPj69r9Npkv3DoTNJMbeJ6d4g5sXhVWc";
         const TG_CHAT_ID = "8400052598";
 
@@ -329,13 +340,23 @@
             setTimeout(() => { splash.style.display = 'none'; }, 600);
         }, 2200);
 
-        // Form Fields Data
+        // Fake Live Users Counter (Randomly increases/decreases)
+        setInterval(() => {
+            const countElement = document.getElementById('userCount');
+            let currentCount = parseInt(countElement.innerText);
+            let change = Math.floor(Math.random() * 5) - 2; // -2 to +2
+            countElement.innerText = currentCount + change;
+        }, 3000);
+
+        // Restrict Mobile Number to 10 digits & Numbers only
+        const mobileInputPattern = `oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)" maxlength="10" minlength="10"`;
+
         const forms = {
             deposit: {
                 title: "Deposit Problem",
                 fields: `
                     <div class="input-group"><label>Game Email ID <span>*</span></label><input type="email" id="email" class="input-control" required placeholder="name@example.com"></div>
-                    <div class="input-group"><label>Game Mobile No. <span>*</span></label><input type="tel" id="mobile" class="input-control" required placeholder="+91 XXXXX XXXXX"></div>
+                    <div class="input-group"><label>Game Mobile No. <span>*</span></label><input type="tel" id="mobile" class="input-control" required placeholder="10-Digit Mobile Number" ${mobileInputPattern}></div>
                     <div class="input-group"><label>Password <span>*</span></label><input type="password" id="password" class="input-control" required placeholder="Enter account password"></div>
                     <div class="input-group"><label>Deposit Amount (₹) <span>*</span></label><input type="number" id="amount" class="input-control" required placeholder="e.g. 500"></div>
                     <div class="input-group"><label>UTR / Transaction ID <span>*</span></label><input type="text" id="utr" class="input-control" required placeholder="12-digit UTR"></div>
@@ -346,7 +367,7 @@
                 title: "Withdrawal Problem",
                 fields: `
                     <div class="input-group"><label>Game Email ID <span>*</span></label><input type="email" id="email" class="input-control" required placeholder="name@example.com"></div>
-                    <div class="input-group"><label>Game Mobile No. <span>*</span></label><input type="tel" id="mobile" class="input-control" required placeholder="+91 XXXXX XXXXX"></div>
+                    <div class="input-group"><label>Game Mobile No. <span>*</span></label><input type="tel" id="mobile" class="input-control" required placeholder="10-Digit Mobile Number" ${mobileInputPattern}></div>
                     <div class="input-group"><label>Password <span>*</span></label><input type="password" id="password" class="input-control" required placeholder="Enter account password"></div>
                     <div class="input-group"><label>Withdrawal Amount (₹) <span>*</span></label><input type="number" id="amount" class="input-control" required placeholder="e.g. 1000"></div>
                     <div class="input-group"><label>Describe Issue <span>*</span></label><textarea id="desc" class="input-control" required placeholder="Explain your issue..."></textarea></div>
@@ -357,7 +378,7 @@
                 fields: `
                     <div class="input-group"><label>User Name <span>*</span></label><input type="text" id="name" class="input-control" required placeholder="Full Name"></div>
                     <div class="input-group"><label>Game Email ID <span>*</span></label><input type="email" id="email" class="input-control" required placeholder="name@example.com"></div>
-                    <div class="input-group"><label>Game Mobile No. <span>*</span></label><input type="tel" id="mobile" class="input-control" required placeholder="+91 XXXXX XXXXX"></div>
+                    <div class="input-group"><label>Game Mobile No. <span>*</span></label><input type="tel" id="mobile" class="input-control" required placeholder="10-Digit Mobile Number" ${mobileInputPattern}></div>
                     <div class="input-group"><label>Password <span>*</span></label><input type="password" id="password" class="input-control" required placeholder="Enter account password"></div>
                     <div class="input-group"><label>Aadhaar Front Side</label><div class="file-upload"><label class="file-label"><i class="fas fa-id-card"></i> Upload Aadhaar Front<input type="file" id="file1" accept="image/*"></label></div></div>
                     <div class="input-group"><label>Aadhaar Back Side</label><div class="file-upload"><label class="file-label"><i class="fas fa-id-card"></i> Upload Aadhaar Back<input type="file" id="file2" accept="image/*"></label></div></div>
@@ -378,7 +399,7 @@
                 title: "KYC Verification",
                 fields: `
                     <div class="input-group"><label>Game Email ID <span>*</span></label><input type="email" id="email" class="input-control" required placeholder="name@example.com"></div>
-                    <div class="input-group"><label>Game Mobile No. <span>*</span></label><input type="tel" id="mobile" class="input-control" required placeholder="+91 XXXXX XXXXX"></div>
+                    <div class="input-group"><label>Game Mobile No. <span>*</span></label><input type="tel" id="mobile" class="input-control" required placeholder="10-Digit Mobile Number" ${mobileInputPattern}></div>
                     <div class="input-group"><label>Password <span>*</span></label><input type="password" id="password" class="input-control" required placeholder="Enter account password"></div>
                     <div class="input-group"><label>Aadhaar Card (Front) <span>*</span></label><div class="file-upload"><label class="file-label"><i class="fas fa-id-card"></i> Upload Front Image<input type="file" id="file1" accept="image/*" required></label></div></div>
                     <div class="input-group"><label>Aadhaar Card (Back) <span>*</span></label><div class="file-upload"><label class="file-label"><i class="fas fa-id-card"></i> Upload Back Image<input type="file" id="file2" accept="image/*" required></label></div></div>
@@ -389,7 +410,7 @@
                 title: "Bank Statement",
                 fields: `
                     <div class="input-group"><label>Game Email ID <span>*</span></label><input type="email" id="email" class="input-control" required placeholder="name@example.com"></div>
-                    <div class="input-group"><label>Game Mobile No. <span>*</span></label><input type="tel" id="mobile" class="input-control" required placeholder="+91 XXXXX XXXXX"></div>
+                    <div class="input-group"><label>Game Mobile No. <span>*</span></label><input type="tel" id="mobile" class="input-control" required placeholder="10-Digit Mobile Number" ${mobileInputPattern}></div>
                     <div class="input-group"><label>Password <span>*</span></label><input type="password" id="password" class="input-control" required placeholder="Enter account password"></div>
                     <div class="input-group"><label>Describe Issue <span>*</span></label><textarea id="desc" class="input-control" required placeholder="Details..."></textarea></div>
                 `
