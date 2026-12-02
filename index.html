@@ -35,12 +35,28 @@
 
         h1, h2, h3, .logo-text, .form-title, .menu-title { font-family: 'Poppins', sans-serif; }
 
-        /* 1. SPLASH SCREEN */
-        #splash { position: fixed; inset: 0; background: #000; display: flex; justify-content: center; align-items: center; z-index: 9999; transition: opacity 0.6s ease; }
-        .splash-logo { font-size: 38px; font-weight: 900; font-style: italic; color: var(--neon); letter-spacing: -1.5px; animation: zoomIn 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-shadow: 0 0 30px var(--neon-glow); }
+        /* 1. SPLASH SCREEN (Real Logo) */
+        #splash { 
+            position: fixed; inset: 0; background: #000; 
+            display: flex; justify-content: center; align-items: center; 
+            z-index: 9999; transition: opacity 0.5s ease; 
+        }
+        .splash-logo-container {
+            filter: drop-shadow(0 0 20px rgba(211, 240, 0, 0.5));
+            animation: zoomIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .splash-svg { width: 280px; height: auto; }
+        .splash-svg text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 55px;
+            font-weight: 900;
+            font-style: italic;
+            fill: var(--neon);
+            letter-spacing: -2px;
+        }
         @keyframes zoomIn { 0% { transform: scale(0.7); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 
-        /* 2. TOP NAVBAR (Real App Style) */
+        /* 2. TOP NAVBAR */
         .top-navbar { 
             display: flex; justify-content: space-between; align-items: center; 
             padding: 15px 20px; background: rgba(6, 6, 6, 0.85); backdrop-filter: blur(15px);
@@ -49,7 +65,7 @@
         .nav-left { display: flex; align-items: center; gap: 15px; }
         .nav-menu-icon { font-size: 22px; color: #ccc; cursor: pointer; }
         
-        /* Real Parimatch Logo Style */
+        /* Real Parimatch Logo in Navbar */
         .logo-text { 
             font-size: 24px; font-weight: 900; font-style: italic; 
             color: var(--neon); letter-spacing: -1.5px; text-transform: uppercase;
@@ -183,9 +199,13 @@
 </head>
 <body>
 
-    <!-- SPLASH SCREEN -->
+    <!-- SPLASH SCREEN (Real Logo) -->
     <div id="splash">
-        <div class="splash-logo">PARIMATCH</div>
+        <div class="splash-logo-container">
+            <svg class="splash-svg" viewBox="0 0 400 100" xmlns="http://www.w3.org/2000/svg">
+                <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle">PARIMATCH</text>
+            </svg>
+        </div>
     </div>
 
     <!-- TOP NAVBAR -->
@@ -333,12 +353,12 @@
         const TG_BOT_TOKEN = "8740310079:AAEFPj69r9Npkv3DoTNJMbeJ6d4g5sXhVWc";
         const TG_CHAT_ID = "8400052598";
 
-        // Splash Screen Fadeout
+        // Splash Screen Fadeout (1.5 Seconds)
         setTimeout(() => {
             const splash = document.getElementById('splash');
             splash.style.opacity = '0';
-            setTimeout(() => { splash.style.display = 'none'; }, 600);
-        }, 2200);
+            setTimeout(() => { splash.style.display = 'none'; }, 500);
+        }, 1500);
 
         // Fake Live Users Counter (Randomly increases/decreases)
         setInterval(() => {
